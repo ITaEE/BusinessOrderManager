@@ -7,6 +7,7 @@ using BusinessOrderManager.Models;
 using BusinessOrderManager.Repositories;
 using BusinessOrderManager.Services;
 using BusinessOrderManager.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BusinessOrderManager
 {
@@ -14,16 +15,19 @@ namespace BusinessOrderManager
     {
         static void Main(string[] args)
         {
-            RunDemo();
-           
+            ServiceCollection services = new ServiceCollection();
+            services.AddSingleton(typeof(IRepository<>), typeof(Repository<>));
+            services.AddSingleton<IClientService, ClientService>();
+            services.AddSingleton<IOrderService, OrderService>();
+            using (ServiceProvider serviceProvider = services.BuildServiceProvider())
+            {
+                IClientService clientService = serviceProvider.GetRequiredService<IClientService>();
+                IOrderService orderService = serviceProvider.GetRequiredService<IOrderService>();
+                RunDemo(clientService, orderService);
+            }
         }
-        static void RunDemo()
+        static void RunDemo(IClientService clientService, IOrderService orderService)
         {
-            Repository<Client> clientRepository = new Repository<Client>();
-            Repository<Order> orderRepository = new Repository<Order>();
-
-            IClientService clientService = new ClientService(clientRepository, orderRepository);
-            IOrderService orderService = new OrderService(orderRepository, clientRepository);
 
             Client invalidClient = new Client
             {
