@@ -21,6 +21,8 @@ namespace BusinessOrderManager.Services
 
         public void AddClient(Client client)
         {
+            if (client == null)
+                throw new ArgumentNullException(nameof(client));
             _clientRepository.Add(client);
         }
 

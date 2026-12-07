@@ -7,21 +7,22 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using BusinessOrderManager.Models;
 using BusinessOrderManager.Repositories;
 using BusinessOrderManager.Services;
+using BusinessOrderManager.Interfaces;
 
 namespace BusinessOrderManager.Tests
 {
     [TestClass]
     public class ClientServiceTests
     {
-        private Repository<Client> _clientRepository;
-        private Repository<Order> _orderRepository;
+        private IRepository<Client> _clientRepository;
+        private IRepository<Order> _orderRepository;
         private ClientService _clientService;
 
         [TestInitialize]
         public void Setup()
         {
-            _clientRepository = new Repository<Client>();
-            _orderRepository = new Repository<Order>();
+            _clientRepository = new FakeRepository<Client>();
+            _orderRepository = new FakeRepository<Order>();
 
             _clientService = new ClientService(_clientRepository, _orderRepository);
         }
