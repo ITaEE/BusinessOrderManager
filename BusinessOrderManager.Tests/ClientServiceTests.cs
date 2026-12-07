@@ -14,7 +14,7 @@ namespace BusinessOrderManager.Tests
     [TestClass]
     public class ClientServiceTests
     {
-        private IRepository<Client> _clientRepository;
+        private FakeRepository<Client> _clientRepository;
         private IRepository<Order> _orderRepository;
         private ClientService _clientService;
 
@@ -36,13 +36,15 @@ namespace BusinessOrderManager.Tests
                 Id = 1
             };
             _clientService.AddClient(client);
-            Assert.AreEqual(1, _clientService.GetClientCount());
+            Assert.AreEqual(1, _clientRepository.Count);
+            Assert.AreEqual(1, _clientRepository.AddCallCount);
         }
 
         [TestMethod]
         public void AddClient_NullClient_ThrowsArgumentNullException()
         {
             Assert.ThrowsException<ArgumentNullException>(() => _clientService.AddClient(null));
+            Assert.AreEqual(0, _clientRepository.AddCallCount);
         }
 
         [TestMethod]
@@ -61,7 +63,7 @@ namespace BusinessOrderManager.Tests
             order.AssignClient(1);
             _orderRepository.Add(order);
             Assert.ThrowsException<InvalidOperationException>(() => _clientService.RemoveClient(client));
-            Assert.AreEqual(1, _clientService.GetClientCount());
+            Assert.AreEqual(0, _clientRepository.RemoveCallCount);
         }
 
         [TestMethod]
@@ -76,7 +78,7 @@ namespace BusinessOrderManager.Tests
 
             bool removed = _clientService.RemoveClient(client);
             Assert.IsTrue(removed);
-            Assert.AreEqual(0, _clientService.GetClientCount());
+            Assert.AreEqual(1, _clientRepository.RemoveCallCount);
 
         }
     }

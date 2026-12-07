@@ -11,6 +11,10 @@ namespace BusinessOrderManager.Tests
     {
         private readonly List<T> _items = new List<T>();
 
+        public int AddCallCount { get; private set; }
+
+        public int RemoveCallCount { get; private set; }
+
         public int Count
         {
             get { return _items.Count; }
@@ -18,6 +22,7 @@ namespace BusinessOrderManager.Tests
 
         public void Add(T item)
         {
+            AddCallCount++;
             _items.Add(item);
         }
 
@@ -33,6 +38,7 @@ namespace BusinessOrderManager.Tests
 
         public bool Remove(T item)
         {
+            RemoveCallCount++;
             return _items.Remove(item);
         }
     }
